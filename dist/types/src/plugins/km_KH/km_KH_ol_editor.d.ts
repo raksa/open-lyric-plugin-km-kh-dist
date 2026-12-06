@@ -78,6 +78,14 @@ declare const olEditorPluginData: {
          */
         wordSeparator: string;
         wordSeparatorPattern: RegExp;
+        /**
+         * The hyphen that links the pieces of one written word: a word spread
+         * over its notes (`ហា-លេ-លូ-យ៉ា`) or broken at the end of a line. The
+         * core chains the words it links and reads each chain a second way, as
+         * one word (`ហាលេលូយ៉ា`): a piece the dictionary does not know is no
+         * misspelling when that word is correct.
+         */
+        compoundJoiner: string;
         /** See {@link KHMER_SUGGEST_TRIGGER_CHARACTERS}. */
         suggestTriggerCharacters: string[];
         /**

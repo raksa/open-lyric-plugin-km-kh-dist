@@ -5,7 +5,7 @@
  * imports, so any host can read it: the editor plugin data
  * (`km_KH_ol_editor.ts`) builds on this module.
  */
-export { KHMER_BASE_LETTER_RE, KHMER_SUGGEST_TRIGGER_CHARACTERS, KHMER_WORD_EXACT_RE, KHMER_WORD_RE, KHMER_WORD_SEPARATOR_RE, normalizeKhmerWord, ZERO_WIDTH_SPACE, } from '../../khmer-lint/language.js';
+export { KHMER_BASE_LETTER_RE, KHMER_COMPOUND_JOINER, KHMER_SUGGEST_TRIGGER_CHARACTERS, KHMER_WORD_EXACT_RE, KHMER_WORD_RE, KHMER_WORD_SEPARATOR_RE, normalizeKhmerWord, ZERO_WIDTH_SPACE, } from '../../khmer-lint/language.js';
 /**
  * The webfont this plugin ships (`km_KH_fonts.scss`) and the system Khmer
  * faces it falls back to. Declared HERE, once: nothing outside this plugin

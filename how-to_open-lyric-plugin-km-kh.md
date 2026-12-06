@@ -79,6 +79,27 @@ kmKh.isKeyboardMounted; // boolean
 
 ---
 
+## Hyphenated words in spellcheck
+
+`EditorPluginKmKh`'s spellcheck reads a hyphen as the link between the pieces
+of one written word. `ហា-លេ-លូ-យ៉ា`, a word spread over its notes, is checked
+piece by piece and, when a piece is not a word on its own (`លេ`, `យ៉ា`), as
+the one word `ហាលេលូយ៉ា` too. No piece is marked when that word is in the
+dictionary or the custom dictionary. When it is not, the pieces unknown on
+their own are marked, as before.
+
+- Chords and bar markers between the pieces do not break the link:
+  `[G]ហា-[D]លេ` is `ហាលេ`.
+- A line that ends with the hyphen carries the word onto the next line with
+  text, when that line opens with a Khmer word (after its indentation and
+  chords). Blank lines between the two are skipped; a comment line, a
+  directive or a fence between them ends the word.
+- One hyphen, nothing else: `ក--ខ`, `ក - ខ` and `ក- ខ` on one line are
+  separate words.
+- A word on the excluded-words list is never taken as the whole word.
+
+---
+
 ## Fonts
 
 The `@font-face` rules for Battambang ship **with this package**, and every

@@ -1,6 +1,6 @@
 {
   "name": "open-lyric-plugin-km-kh",
-  "version": "0.1.31",
+  "version": "0.1.47",
   "description": "Khmer (km-KH) support for Open Lyric: NiDA on-screen keyboard, Hunspell spellcheck, segmentation, and Khmer-capable fonts.",
   "license": "MIT",
   "author": "raksa <eng.raksa@gmail.com>",
@@ -34,6 +34,7 @@
   "files": [
     "dist",
     "*.md",
+    "screenshots",
     "LICENSE"
   ],
   "keywords": [
