@@ -79,6 +79,16 @@ kmKh.isKeyboardMounted; // boolean
 
 ---
 
+## Spellcheck warnings and Quick Fix
+
+A Khmer misspelling is a warning tagged `spellcheck(khmer-lint)` in the
+editor's problem hover. Its Quick Fix menu (`Ctrl+.`, or *Quick Fix…* in the
+hover) offers, in order: *Add "<word>" to Custom Dictionary*; *Try Khmer
+Segmentation: <split>*, only when the run splits into dictionary words
+differently from how it is written; then the spelling corrections.
+
+---
+
 ## Hyphenated words in spellcheck
 
 `EditorPluginKmKh`'s spellcheck reads a hyphen as the link between the pieces
@@ -249,7 +259,10 @@ value. The type is exported as `KmKhLabelLanguage`.
 ## Khmer example songs
 
 Two songs ship as raw Open Lyric markdown. Composing a plugin puts them in the
-Examples menu; import them directly to seed a surface's initial content:
+dashboard's Examples menu (the "Choose Draft Example" dialog) on the full
+shell only: they are Open Lyric songs, so an editor-only shell
+(`data-editor-shell="editor-only"`, which has no lyric panel) does not offer
+them. Import them directly to seed a surface's initial content:
 
 ```js
 import {

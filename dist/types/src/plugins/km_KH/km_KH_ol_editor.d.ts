@@ -6,9 +6,12 @@ declare const olEditorPluginData: {
      * The Khmer example songs ship WITH the plugin (`examples/`), not with the
      * core package: a page that composes km-KH gets them in its Examples menu
      * (via `getRegisteredPluginDraftExamples()`), one that doesn't never bundles
-     * them. No `exampleEditorShellModes` restriction — they are offered on
-     * whichever shell registered the plugin.
+     * them. They are Open Lyric songs, so — like the notation plugin's own
+     * examples — they are offered only on the full shell, the one with the
+     * lyric panel; the editor-only shell (`editor.html`) keeps to its plain
+     * markdown examples.
      */
+    exampleEditorShellModes: string[];
     exampleGroupTitle: string;
     examples: {
         id: string;
@@ -95,6 +98,11 @@ declare const olEditorPluginData: {
          * language.
          */
         segmentationActionLabel: string;
+        /**
+         * The code a Khmer misspelling marker carries, shown in the problem hover
+         * as `spellcheck(khmer-lint)`: the engine that found it.
+         */
+        markerCode: string;
     };
     style: string[];
     /**
