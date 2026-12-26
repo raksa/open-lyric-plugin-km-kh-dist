@@ -39,11 +39,11 @@ twice.
 
 Each surface consumes a different subset, so each gets its own class:
 
-| Class                                | Surface    | Contributes                                                                       |
-| ------------------------------------ | ---------- | --------------------------------------------------------------------------------- |
+| Class                                | Surface    | Contributes                                                                        |
+| ------------------------------------ | ---------- | ---------------------------------------------------------------------------------- |
 | `EditorPluginKmKh`                   | `editor`   | Hunspell spellcheck spec, the NiDA keyboard (Ctrl+Alt+K), keyboard CSS, font faces |
-| `OpenLyricMarkdownManagerPluginKmKh` | `markdown` | Khmer-capable fonts + preview font styling + Khmer labels                         |
-| `OpenLyricPluginKmKh`                | `lyric`    | Khmer-capable fonts + preview font styling + Khmer labels                         |
+| `OpenLyricMarkdownManagerPluginKmKh` | `markdown` | Khmer-capable fonts + preview font styling + Khmer labels + syllables for chords   |
+| `OpenLyricPluginKmKh`                | `lyric`    | Khmer-capable fonts + preview font styling + Khmer labels                          |
 
 ```js
 import { Editor, OpenLyric, OpenLyricMarkdownManager } from 'open-lyric';
@@ -82,9 +82,9 @@ kmKh.isKeyboardMounted; // boolean
 ## Spellcheck warnings and Quick Fix
 
 A Khmer misspelling is a warning tagged `spellcheck(khmer-lint)` in the
-editor's problem hover. Its Quick Fix menu (`Ctrl+.`, or *Quick Fix…* in the
-hover) offers, in order: *Add "<word>" to Custom Dictionary*; *Try Khmer
-Segmentation: <split>*, only when the run splits into dictionary words
+editor's problem hover. Its Quick Fix menu (`Ctrl+.`, or _Quick Fix…_ in the
+hover) offers, in order: _Add "<word>" to Custom Dictionary_; _Try Khmer
+Segmentation: <split>_, only when the run splits into dictionary words
 differently from how it is written; then the spelling corrections.
 
 ---
@@ -124,7 +124,7 @@ import { KM_KH_WEBFONT_FACE } from 'open-lyric-plugin-km-kh';
 lyricPreview.fontFamily = KM_KH_WEBFONT_FACE;
 ```
 
-Three things to know:
+Four things to know:
 
 - **The editor surface contributes no `fontFaces`.** Composing km-KH on an
   `Editor` deliberately does not restyle the text being edited: Monaco and the
@@ -134,6 +134,10 @@ Three things to know:
 - **On preview surfaces the fonts are declarative.** The plugin's font data is
   there for a host to read; the font picker is driven by the component's own
   `fontFaces` property, which the host assigns.
+- **The space and the invisible word break (U+200B) of the face** come from a
+  sans-serif of the device (Arial, Helvetica or Roboto), since Battambang has none.
+  Without them Chrome shows the cursor, and the end of what is marked, in the
+  middle of a letter.
 - **Exports name the face Battambang.** The page loads it as
   `KM_KH_WEBFONT_FACE` (`editor-Battambang`), a name of its own that never
   clashes with an installed font. No computer has a font of that name, so the
@@ -147,7 +151,7 @@ Three things to know:
 ### Declaring the faces without attaching a plugin
 
 A `style` contribution is scoped to the component it is attached to, so a page
-that only wants to *name* the face — assigning `fontFamily`/`fontFaces` so the
+that only wants to _name_ the face — assigning `fontFamily`/`fontFaces` so the
 settings popup offers it — would select a face the document never declared. Each
 class exposes a static for that case:
 
@@ -199,7 +203,7 @@ song whose `ol:Config` declares the Khmer locale —
   slides after controls; the title slide's own text is the song's and stays
   as written), the web page Download as HTML saves (its views, buttons,
   menus, settings, presenter view, key help and messages, `ស្លាយ 3 ក្នុងចំណោម
-  12`; the page is marked `lang="km-KH"`), and the image options dialog that
+12`; the page is marked `lang="km-KH"`), and the image options dialog that
   Download as Image opens (its Preset field with the built-in presets — Square
   post, Phone story, Widescreen slide, Chord sheet — Save preset / Rename /
   Delete and Export / Import presets, its sizes, Shrink to fit,
@@ -207,31 +211,74 @@ song whose `ol:Config` declares the Khmer locale —
   margin, switches, file format and preview status; the format names JPEG
   and PNG stay as they are). The Markdown preview's Download as Image opens
   the same dialog, translated the same way;
-- **the Markdown preview's editing controls** — Add Config, Add Lyric, and the
-  Edit / Rename / Delete / Remove captions on each field and section;
+- **the Markdown preview's editing controls** — Add Config, Add Lyric, Add text,
+  Add a line, Add chords, and the Edit / Rename / Delete / Remove captions on
+  each field and section; the menus and pickers they open; the prompts in empty
+  fields; the rows that say what is wrong in a song, in the notation of a
+  `Score` too, with their buttons; and the messages that confirm a change, with
+  their Undo. This is so on the Open Lyric pages as well as in an embed;
+- **the score editor** — the button that opens it on a `Score` card
+  (`កែ ណោតភ្លេង 1 ជាណោតភ្លេង`), and the popup itself: its title bar, toolbar
+  and palettes, the status line (`បារ 3 ចង្វាក់ 2`), the list of keys and the
+  list of problems, its messages, its questions and the reasons it gives when a
+  change cannot be made. Italian terms and signs (`mf`, `Segno`, `Coda`, `Fine`, `Staccato`)
+  stay as they are written in music, and so do the notation and the names you
+  give your voices;
 - **tooltips** and screen-reader labels on all of the above.
 
+**Paste lyrics** on the card of an empty song knows Khmer lyrics by their
+letters. The song gets `- Locales: km-KH`, and the parts and the details are
+found by their Khmer names (`វគ្គទី ១`, `បន្ទរ៖`, `ស្ពាន (២x)`, `ចំណងជើង៖`,
+`គន្លឹះ៖ G`), with Khmer or Latin digits.
+
+**Add chords** goes by syllables in Khmer words, for nothing shows where a word
+begins, and many chords stand inside one: a tap on `សរសើរ` marks `សរ` or `សើរ`.
+**Use the chords of Verse 1** counts by them as well. They are read from the
+spelling (a letter with a vowel begins one, a letter without closes it), so now
+and then one is a letter too long or too short; **←** and **→** in the palette
+move the chord. This is so in every song, whatever its `Locales`.
+
+**Part into words**, in the palette **Lyrics** of the score editor, puts spaces
+between the words of a Khmer verse that was pasted without them, and hyphens
+between the syllables of a word, so that each syllable has a note. It goes by the
+spelling as well: look the verse over.
+
+The search over the palettes of the score editor takes letters that look alike
+for one another (`្ត` and `្ដ`, `ោ` and `ើ` typed in two halves, `ុំ` in either
+order), and knows words that do not stand on the buttons, such as `សម្លេង`,
+`ទំនុកច្រៀង`, `អាក័រ` and `ក្លេ`. This is so in every song, whatever its
+`Locales`.
+
 A song that does not declare the locale keeps English, on the same surface
-with the same plugin attached — the document decides, not the composition.
+with the same plugin attached — the document decides, not the composition. Only
+a song without any `Locales` that is written in Khmer has the Khmer labels
+without declaring it, for a reader whose browser puts Khmer before English.
 
 What stays as written: lyrics, field values, chord and key names, attachment
 links, and any name the author chose (a strumming pattern's, a custom
 section's). The notation is unchanged, so a song is still written with
 `ol:Verse 1` and `- Attachments:`. Also not translated: the plain-text form of
-a song, the chord popup, and — on a preview mounted with `adoptContainer` —
-anything but the song header, since the page around an adopted panel belongs
-to the host.
+a song.
+
+On the Open Lyric pages, whose previews are mounted with `adoptContainer`, the
+page around them is translated as well: the top bar and its File menu, the
+status line, the notices, and the dialogs to share a song, to choose an example,
+to enter a password and to import text. The text panel stays in English, with
+its menus, the custom dictionary and the transcript dialogs: what it is about is
+the notation. So do the questions the browser asks in its own windows. A chord's
+diagram reads as the preview it was opened from.
 
 ### Choosing the label language
 
 Both preview plugins add a **Label language** field to a standalone preview's
-settings popup (the gear):
+settings popup (the gear). On the Open Lyric pages the gear of the Markdown
+panel has it too:
 
-| Option                      | Labels                                                        |
-| --------------------------- | ------------------------------------------------------------- |
-| `Auto (the song’s Locales)` | Khmer for a song that declares `km-KH` / `km`, else English.  |
-| `English`                   | English for every song.                                       |
-| `ខ្មែរ (Khmer)`             | Khmer for every song, including one with no `Locales` field.  |
+| Option                      | Labels                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `Auto (the song’s Locales)` | Khmer for a song that declares `km-KH` / `km`, else English; the exception is above. |
+| `English`                   | English for every song.                                                              |
+| `ខ្មែរ (Khmer)`             | Khmer for every song, including one with no `Locales` field.                         |
 
 The choice is one reading preference for the page: every preview on it that
 composes a km-KH preview plugin follows it at once, and it is remembered in
@@ -270,8 +317,14 @@ import {
   KHMER_CALL_TO_WORSHIP_EXAMPLE,
 } from 'open-lyric-plugin-km-kh';
 
-const preview = new OpenLyric({ container, value: KHMER_CALL_TO_WORSHIP_EXAMPLE });
+const preview = new OpenLyric({
+  container,
+  value: KHMER_CALL_TO_WORSHIP_EXAMPLE,
+});
 ```
+
+On a first visit, a reader whose browser lists Khmer before English gets the
+first of them as the page's opening example.
 
 Khmer is not special-cased by the notation itself: `km-KH` is one tag of the
 closed `Locales` set, and a Khmer song is an ordinary Open Lyric document.
